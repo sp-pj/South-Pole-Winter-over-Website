@@ -1,4 +1,4 @@
-baseURL = "https://example.netlify.app/"   # change to your real address once deployed
+baseURL = "https://southpole-pj.com/"
 languageCode = "en-us"
 title = "PJ at the South Pole"
 relativeURLs = true
