@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="{{ site.LanguageCode }}" data-season="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . | plainify | truncate 150 }}{{ else }}{{ site.Params.subtitle }}{{ end }}{{ end }}">
+  <script>
+    /* Pick day or night before the page draws, so there's no flash. */
+    (function () {
+      var d = document.documentElement, pick = null;
+      try { pick = localStorage.getItem('season'); } catch (e) {}
+      if (location.hash === '#night' || location.hash === '#day') pick = location.hash.slice(1);
+      if (pick !== 'day' && pick !== 'night') {
+        var n = new Date(), y = n.getFullYear();
+        var set = new Date(y + '-{{ site.Params.sunsetDate }}T00:00:00'), rise = new Date(y + '-{{ site.Params.sunriseDate }}T00:00:00');
+        pick = (n >= set && n < rise) ? 'night' : 'day';
+      }
+      d.setAttribute('data-season', pick);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap">
+  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+  {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">{{ end }}
+  {{ partial "social.html" . }}
+</head>
+<body>
+  {{ partial "header.html" . }}
+  <main>
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+  <script src="{{ "js/site.js" | relURL }}" defer></script>
+</body>
+</html>

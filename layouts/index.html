@@ -1,0 +1,43 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="sky" aria-hidden="true"><div class="sun"></div><div class="aurora"></div></div>
+  <div class="wrap hero-inner">
+    <p class="eyebrow">90° South · Amundsen–Scott Station</p>
+    <h1>{{ site.Title }}</h1>
+    <p class="lede">{{ site.Params.subtitle }}</p>
+    <div class="stats">
+      <div class="stat stat-wide" id="journey" data-start="{{ site.Params.arrivalDate }}" data-end="{{ site.Params.returnDate }}">
+        <div class="pair">
+          <div><span class="stat-num" id="day-count">–</span><span class="stat-label">days at Pole</span></div>
+          <div class="right"><span class="stat-num" id="home-count">–</span><span class="stat-label">days until home</span></div>
+        </div>
+        <div class="progress" aria-hidden="true"><span id="progress-fill"></span></div>
+      </div>
+      <div class="stat"><span class="stat-num">{{ len (where site.RegularPages "Section" "posts") }}</span><span class="stat-label">updates posted</span></div>
+      <div class="stat"><span class="stat-num" id="sun-status">–</span><span class="stat-label" id="sun-label">sun</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  {{ $posts := where site.RegularPages "Section" "posts" }}
+  {{ with index $posts 0 }}
+  <section class="latest">
+    <h2 class="section-title">Latest</h2>
+    {{ partial "card.html" . }}
+  </section>
+  {{ end }}
+
+  {{ if gt (len $posts) 1 }}
+  <section>
+    <h2 class="section-title">Earlier</h2>
+    <div class="grid">
+      {{ range after 1 (first 10 $posts) }}
+        {{ partial "card.html" . }}
+      {{ end }}
+    </div>
+    <p class="center"><a class="button" href="{{ "/posts/" | relURL }}">See all posts</a></p>
+  </section>
+  {{ end }}
+</div>
+{{ end }}

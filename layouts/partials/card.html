@@ -1,0 +1,30 @@
+{{/* A post preview. Short "dispatch" posts render as a compact text card. */}}
+{{ if .Params.dispatch }}
+<article class="card dispatch">
+  <div class="card-body">
+    <p class="meta"><span class="pill">Quick update</span> {{ .Date.Format "Jan 2, 2006" }}</p>
+    <div class="dispatch-text">{{ .Content }}</div>
+    {{ with .Resources.ByType "image" }}{{ with index . 0 }}
+      {{ $t := .Fill "800x450 Center" }}
+      <img class="dispatch-img" src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="" loading="lazy">
+    {{ end }}{{ end }}
+  </div>
+</article>
+{{ else }}
+<article class="card">
+  <a class="card-link" href="{{ .RelPermalink }}">
+    {{ $cover := .Resources.GetMatch (.Params.cover | default "cover.*") }}
+    {{ if not $cover }}{{ with .Resources.ByType "image" }}{{ $cover = index . 0 }}{{ end }}{{ end }}
+    {{ with $cover }}
+      {{ $t := .Fit "1000x1000 webp" }}
+      <img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="" loading="lazy" style="object-position: {{ $.Params.coverFocus | default "center" }}">
+    {{ end }}
+    <div class="card-body">
+      <p class="meta">{{ .Date.Format "January 2, 2006" }}{{ with .Params.photos }}{{ end }}{{ $n := len (.Resources.ByType "image") }}{{ if gt $n 1 }} · {{ $n }} photos{{ end }}</p>
+      <h2>{{ .Title }}</h2>
+      <p>{{ .Summary | plainify | truncate 160 }}</p>
+      <span class="read-more">Read more →</span>
+    </div>
+  </a>
+</article>
+{{ end }}

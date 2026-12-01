@@ -1,0 +1,22 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Thanks for following along! New posts arrive whenever the satellite is up and I have something to share.</p>
+    <p class="small">
+      <a href="{{ "/posts/" | relURL }}">All posts</a> ·
+      <a href="{{ "/index.xml" | relURL }}">RSS feed</a> ·
+      © {{ now.Year }} {{ site.Params.author }}
+    </p>
+    <div class="season-switch" role="group" aria-label="Color theme">
+      <span>Theme:</span>
+      <button type="button" data-pick="auto">Auto</button>
+      <button type="button" data-pick="day">☀ Day</button>
+      <button type="button" data-pick="night">☾ Night</button>
+    </div>
+  </div>
+</footer>
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" aria-label="Close">×</button>
+  <button class="lb-prev" aria-label="Previous photo">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-next" aria-label="Next photo">›</button>
+</div>

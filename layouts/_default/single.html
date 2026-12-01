@@ -1,0 +1,28 @@
+{{ define "main" }}
+<article class="post">
+  {{ $cover := .Resources.GetMatch (.Params.cover | default "cover.*") }}
+  {{ with $cover }}
+    {{ $big := .Fit "1800x1000 webp" }}
+    <div class="post-cover" data-gallery>
+      <a href="{{ $big.RelPermalink }}" data-caption="{{ $.Params.coverCaption }}">
+        <img src="{{ (.Fit "2000x2000 webp").RelPermalink }}" alt="{{ $.Params.coverCaption }}" style="object-position: {{ $.Params.coverFocus | default "center" }}">
+      </a>
+    </div>
+  {{ end }}
+  <header class="wrap narrow post-head">
+    {{ if .IsPage }}{{ if eq .Section "posts" }}<p class="meta">{{ .Date.Format "Monday, January 2, 2006" }}{{ with .Params.dayNumber }} · Day {{ . }}{{ end }}</p>{{ end }}{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.tags }}<p class="tags">{{ range . }}<a href="{{ "/tags/" | relURL }}{{ . | urlize }}/">#{{ . }}</a> {{ end }}</p>{{ end }}
+  </header>
+  <div class="wrap narrow prose">
+    {{ .Content }}
+  </div>
+
+  {{ if eq .Section "posts" }}
+  <nav class="wrap narrow post-nav">
+    {{ with .PrevInSection }}<a class="older" href="{{ .RelPermalink }}"><small>← Older</small>{{ .Title }}</a>{{ end }}
+    {{ with .NextInSection }}<a class="newer" href="{{ .RelPermalink }}"><small>Newer →</small>{{ .Title }}</a>{{ end }}
+  </nav>
+  {{ end }}
+</article>
+{{ end }}

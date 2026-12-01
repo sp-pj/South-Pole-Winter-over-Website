@@ -1,0 +1,13 @@
+{{/* One full-width photo with a caption:  {{< photo src="ice.jpg" caption="The ceremonial pole" >}} */}}
+{{ with .Page.Resources.GetMatch (.Get "src") }}
+  {{ $img := .Fit "1400x1400 webp" }}
+  {{ $full := .Fit "1800x1400 webp" }}
+  <figure class="photo" data-gallery>
+    <a href="{{ $full.RelPermalink }}" data-caption="{{ $.Get "caption" }}">
+      <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $.Get "caption" }}" loading="lazy">
+    </a>
+    {{ with $.Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+  </figure>
+{{ else }}
+  {{ warnf "photo shortcode: %q not found in %s" (.Get "src") .Page.File.Path }}
+{{ end }}

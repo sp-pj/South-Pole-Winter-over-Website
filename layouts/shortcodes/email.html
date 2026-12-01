@@ -1,0 +1,2 @@
+{{/* Shows the email address from hugo.toml as a big tappable link:  {{< email >}} */}}
+{{ with site.Params.email }}<p class="email-box"><a href="mailto:{{ . }}">{{ . }}</a></p>{{ end }}

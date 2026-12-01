@@ -1,0 +1,24 @@
+{{/*
+  Photo gallery. Usage in a post:
+    {{< gallery >}}                      → every photo in the post folder except the cover
+    {{< gallery match="aurora*" >}}       → only files matching a pattern
+  Captions come from the post's front matter:
+    captions:
+      aurora-1.jpg: "Aurora over the Dark Sector"
+*/}}
+{{ $page := .Page }}
+{{ $pattern := .Get "match" | default "*" }}
+{{ $cover := $page.Params.cover | default "cover." }}
+{{ $caps := $page.Params.captions | default dict }}
+<div class="gallery" data-gallery>
+  {{ range $page.Resources.Match $pattern }}
+    {{ if and (eq .ResourceType "image") (not (hasPrefix .Name $cover)) }}
+      {{ $thumb := .Fill "700x700 Center webp" }}
+      {{ $full := .Fit "1800x1400 webp" }}
+      {{ $cap := index $caps .Name | default "" }}
+      <a href="{{ $full.RelPermalink }}" data-caption="{{ $cap }}">
+        <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $cap }}" loading="lazy">
+      </a>
+    {{ end }}
+  {{ end }}
+</div>

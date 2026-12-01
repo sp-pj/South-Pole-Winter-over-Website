@@ -1,0 +1,44 @@
+baseURL = "https://example.netlify.app/"   # change to your real address once deployed
+languageCode = "en-us"
+title = "PJ at the South Pole"
+relativeURLs = true
+enableRobotsTXT = true
+
+[params]
+  subtitle = "Photos and updates from my year in Antarctica"
+  author = "PJ"
+  # Shown on the About page. This will be public.
+  email = "southpole.pj@gmail.com"
+  # Day counter on the home page counts up from this date (YYYY-MM-DD).
+  arrivalDate = "2026-12-15"
+  # "Days until home" counts down to this date (YYYY-MM-DD).
+  returnDate = "2027-11-30"
+  # Optional: date the last flight leaves (station closes for winter).
+  stationCloseDate = "2027-02-15"
+  # Theme switches to "night" between these dates (MM-DD). Readers can override in the footer.
+  sunsetDate = "03-21"
+  sunriseDate = "09-22"
+
+[menus]
+  [[menus.main]]
+    name = "Home"
+    pageRef = "/"
+    weight = 1
+  [[menus.main]]
+    name = "All posts"
+    pageRef = "/posts"
+    weight = 2
+  [[menus.main]]
+    name = "About"
+    pageRef = "/about"
+    weight = 3
+
+[taxonomies]
+  tag = "tags"
+
+[imaging]
+  quality = 78
+  resampleFilter = "Lanczos"
+
+[markup.goldmark.renderer]
+  unsafe = true

@@ -1,0 +1,7 @@
+# Netlify reads this automatically when you connect the repo.
+[build]
+  command = "hugo --gc --minify"
+  publish = "public"
+
+[build.environment]
+  HUGO_VERSION = "0.152.2"

@@ -1,0 +1,12 @@
+{{/* Link previews when the site is shared by text message, email or Facebook */}}
+<meta property="og:title" content="{{ .Title | default site.Title }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{ with .Resources.GetMatch (.Params.cover | default "cover.*") }}
+  {{ $f := lower ($.Params.coverFocus | default "center") }}
+  {{ $anchors := dict "top" "Top" "bottom" "Bottom" "left" "Left" "right" "Right" "top left" "TopLeft" "top right" "TopRight" "bottom left" "BottomLeft" "bottom right" "BottomRight" "left top" "TopLeft" "right top" "TopRight" "left bottom" "BottomLeft" "right bottom" "BottomRight" }}
+  {{ $a := index $anchors $f | default "Center" }}
+  {{ $img := .Fill (printf "1200x630 %s" $a) }}
+  <meta property="og:image" content="{{ $img.Permalink }}">
+{{ end }}

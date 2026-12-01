@@ -1,0 +1,14 @@
+{{ define "main" }}
+<div class="wrap narrow page-head">
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+</div>
+<div class="wrap">
+  {{ range .Pages.GroupByDate "January 2006" }}
+    <h2 class="section-title">{{ .Key }}</h2>
+    <div class="grid">
+      {{ range .Pages }}{{ partial "card.html" . }}{{ end }}
+    </div>
+  {{ end }}
+</div>
+{{ end }}
