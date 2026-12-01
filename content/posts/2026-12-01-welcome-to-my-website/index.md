@@ -12,7 +12,7 @@ captions:
 ---
 ## Hi everyone! 
 
-This is the website I've created to post pictures and updates during my adventure as a winter-over at the Amundsen-Scott South Pole Station.
+This is the website I've created to post pictures and updates during my adventure as a winter-over scientist at the Amundsen-Scott South Pole Station.
 
 My hope is to create something that allows me to share my experiences with my friends and family despite being at the end of the earth! Thank you to anyone who follows along and I can't wait to see you all again. 
 
