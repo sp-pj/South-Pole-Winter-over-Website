@@ -34,9 +34,9 @@ captions:
 
 ## Christchurch, New Zealand
 
-The US Antarctic Program (along with many other Antarctic programs) utilizes Christchurch, New Zealand as a "gateway" city to antarctica. From the United States, stopping in Christchurch gets you ~3/4 the way to McMurdo station, after which, either the US Airforce, Air National Guard, or Royal New Zealand Air force flies you the rest of the way on ski-equipped aircraft like the ones pictured in this post!
+The US Antarctic Program (along with many other Antarctic programs) utilizes Christchurch, New Zealand as a "gateway" city to antarctica. From the United States, stopping in Christchurch gets you ~3/4 the way to McMurdo Station, after which, either the US Airforce, Air National Guard, or Royal New Zealand Air force flies you the rest of the way on ski-equipped aircraft like the ones pictured in this post!
 
-Originally, I flew into New Zealand on Dec 7th with a scheduled "ice flight" (flight to McMurdo) on Dec 10th. That flight has been delayed several days due to poor runway conditions at McMurdo. As I write this post, I am preparing my luggage for another attempted departure on Dec 14th. We'll see what happens... There are already grumbles about conditions not having improved, but that would delays just give me more time to explore New Zealand! I would like to actually see Antarctica at some point though, lol!
+Originally, I flew into New Zealand on Dec 7th with a scheduled "ice flight" (flight to McMurdo) on Dec 10th. That flight has been delayed several days due to poor runway conditions at McMurdo. As I write this post, I am preparing my luggage for another attempted departure on Dec 14th. We'll see what happens... There are already grumbles about conditions not having improved, but delays just give me more time to explore New Zealand! I would like to actually see Antarctica at some point though, lol!
 
 ## My Layover Escapades
 
