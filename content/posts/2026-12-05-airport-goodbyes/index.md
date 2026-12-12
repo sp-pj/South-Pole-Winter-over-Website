@@ -16,7 +16,7 @@ captions:
   UPSDrip.jpg: "UPS Agent reporting for drip check."
 ---
 
-Today I departed on the first leg of my journey to the South Pole! Over the next 24 hours, I'll be flying from Boston to San Francisco, San Francisco to Aukland, New Zealand, and finally Aukland to Christchurch, New Zealand. I will be staying in Christchurch for training and equipment distribution until December 10th, at which point I will fly to McMurdo Station, and eventually Amundsen Scott South Pole Station.
+Today I departed on the first leg of my journey to the South Pole! Over the next 24 hours, I'll be flying from Boston to San Francisco, San Francisco to Auckland, New Zealand, and finally Auckland to Christchurch, New Zealand. I will be staying in Christchurch for training and equipment distribution until December 10th, at which point I will fly to McMurdo Station, and eventually Amundsen Scott South Pole Station.
 
 Over the past few days, I've been able to say my temporary goodbyes to lots of friends and family. Thank you all for making the time to see me, your support means the world! Additionally, thank you to my parents, fiancé Arian, and my Aunty Brenda and Uncle Bobby for accompanying me to the airport. I love you all and miss you already!
 
